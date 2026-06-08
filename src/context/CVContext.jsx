@@ -6,18 +6,18 @@ const loadFormStorage = () => {
     try {
         const savedDate = localStorage.getItem('cv_data');
         if (savedDate) return JSON.parse(savedDate);
+    } catch (e) {
+        console.error('Ошибка чтения localStorage', e);
     }
-    catch (e) {
-        console.error('Ошибка чтенгия localStorage', e);
-    }
+
     return {
-        personalInfo: {fullName: '', email: '', phone: '', position: ''}, 
-        experience: [{id: 1, company: '', role: '', years: ''}],
-        education: [{id: 1, institution: '', grade: '', description: ''}],
+        personalInfo: {fullName: '', email: '', phone: '', position: '', about: ''}, 
+        experience: [{id: 1, company: '', role: '', years: '', description: ''}],
+        education: [{id: 1, institution: '', degree: '', years: ''}],
         skills: '',
         theme: 'classic'
-    }
-}
+    };
+};
 
 const initialState = loadFormStorage();
 
@@ -43,7 +43,8 @@ function CVReducer(state, action) {
                         id: Date.now(), 
                         company: '', 
                         role: '', 
-                        years: ''
+                        years: '',
+                        description: ''
                     }
                 ]
             };
@@ -71,8 +72,8 @@ function CVReducer(state, action) {
                     {
                         id: Date.now(), 
                         institution: '', 
-                        grade: '', 
-                        description: ''
+                        degree: '', 
+                        years: ''
                     }
                 ]
             };

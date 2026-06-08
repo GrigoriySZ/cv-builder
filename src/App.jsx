@@ -1,14 +1,26 @@
 import { useState } from 'react';
-import './App.css';
 import { CVProvider } from './context/CVContext';
+import FormPanel from './components/FormPanel';
+import ExperienceInput from './components/ExperienceInput';
+import PreviewPanel from './components/PreviewPanel';
 
 function App() {
 
   return (
     <CVProvider >
-      
+      <div className="app-container">
+        <header className='app-header'>
+          <h1>
+            Конструктор резюме
+          </h1>
+        </header>
+        <div className="app-grid">
+          <FormPanel />
+          <PreviewPanel />
+        </div>
+      </div>
     </CVProvider >
   )
 }
 
-export default App
+export default App;
