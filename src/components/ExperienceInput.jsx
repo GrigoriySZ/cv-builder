@@ -22,7 +22,7 @@ function ExperienceInput({ experience, dispatch }) {
                 <label>Компания</label>
                 <input
                     type='text'
-                    placeholder="Иванов Иван Иванович"
+                    placeholder='Очень большая компания' 
                     value={experience.company}
                     onChange={(e) => handleExpChange('company', e.target.value)}
                 />

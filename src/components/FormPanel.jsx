@@ -14,16 +14,22 @@ function FormPanel() {
         });
     }
 
+    const handleSkillsChange = (value) => {
+        dispatch({
+            type: 'UPDATE_SKILLS',
+            payload: value
+        })
+    }
+
     return (
         <div>
             <h2>Заполните данные</h2>
             <section className="form-section">
                 <h3>Личная информация</h3>
-                {/*  personalInfo: {fullName: '', email: '', phone: '', position: ''},  */}
                 <div className="form-group">
-                    
-                    <label>ФИО</label>
+                    <label htmlFor="fullname-input">ФИО</label>
                     <input
+                        id='fullname-input'
                         type='text'
                         placeholder="Иванов Иван Иванович"
                         value={state.personalInfo.fullName}
@@ -31,9 +37,9 @@ function FormPanel() {
                     />
                 </div>
                 <div className="form-group">
-                    
-                    <label>Электронная почта</label>
+                    <label htmlFor="email-input">Электронная почта</label>
                     <input
+                        id="email-input"
                         type='email'
                         placeholder="my-email@example.com"
                         value={state.personalInfo.email}
@@ -41,9 +47,9 @@ function FormPanel() {
                     />
                 </div>
                 <div className="form-group">
-                    
-                    <label>Номер телефона</label>
+                    <label htmlFor="phone-input">Номер телефона</label>
                     <input
+                        id='phone-input'
                         type='tel'
                         placeholder="+7 (000) 000-00-00"
                         value={state.personalInfo.phone}
@@ -51,17 +57,19 @@ function FormPanel() {
                     />
                 </div>
                 <div className="form-group">
-                    <label>Должность</label>
+                    <label htmlFor="role-input">Должность</label>
                     <input
+                        id="role-input"
                         type='text'
                         placeholder="Разработчик"
-                        value={state.personalInfo.phone}
+                        value={state.personalInfo.role}
                         onChange={(e) => handlePersonalChange('phone', e.target.value)}
                     />
                 </div>
                 <div className="form-group">
-                    <label>О себе</label>
+                    <label htmlFor="about-input">О себе</label>
                     <textarea
+                        id="about-input"
                         placeholder="Пара слов о себе..."
                         value={state.personalInfo.about}
                         onChange={(e) => handlePersonalChange('about', e.target.value)}
@@ -105,6 +113,18 @@ function FormPanel() {
             >
                 + Добавить образование
             </button>
+
+            {/* НАВЫКИ */}
+            <section>
+                <h3>Навыки</h3>
+                <label htmlFor="skills-input"></label>
+                    <textarea
+                        placeholder='Перечислите ваши навыки и технологии через ","...'
+                        value={state.skills}
+                        onChange={(e) => handleSkillsChange(e.target.value)}
+                        rows={4}
+                    ></textarea>
+            </section>
         </div>
     );
 };
