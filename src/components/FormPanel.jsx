@@ -73,13 +73,13 @@ function FormPanel() {
             {/* ОПЫТ РАБОТЫ */}
             <section>
                 <h3>Опыт работы</h3>
-                {state.experience.map((exp) => {
+                {state.experience.map((exp) => (
                     <ExperienceInput 
                         key={exp.id}
                         experience={exp}
                         dispatch={dispatch}
                     />
-                })}
+                ))}
             </section>
             <button 
                 className="add-btn"
