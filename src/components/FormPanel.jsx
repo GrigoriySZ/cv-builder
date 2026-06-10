@@ -87,6 +87,24 @@ function FormPanel() {
             >
                 + Добавить место работы
             </button>
+
+            {/* ОБРАЗОВАНИЕ */}
+            <section>
+                <h3>Образование</h3>
+                {state.education.map((edu) => (
+                    <EducationInput 
+                        key={edu.id}
+                        education={edu}
+                        dispatch={dispatch}
+                    />
+                ))}
+            </section>
+            <button 
+                className="add-btn"
+                onClick={() => dispatch({type: 'ADD_EDUCATION'})}    
+            >
+                + Добавить образование
+            </button>
         </div>
     );
 };

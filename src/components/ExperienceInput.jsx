@@ -2,6 +2,8 @@ import React from "react";
 
 function ExperienceInput({ experience, dispatch }) {
 
+    // experience: [{id: 1, company: '', role: '', years: '', description: ''}]
+
     const handleExpChange = (field, value) => {
         dispatch({
             type: 'UPDATE_EXPERIENCE',
@@ -15,7 +17,7 @@ function ExperienceInput({ experience, dispatch }) {
 
     return (
         <div className="exp-item">
-            {/* experience: [{id: 1, company: '', role: '', years: '', description: ''}], */}
+
             <div className="form-group">
                 <label>Компания</label>
                 <input
@@ -50,13 +52,14 @@ function ExperienceInput({ experience, dispatch }) {
                     placeholder="Опишите область вашей ответственности для вашей должности"
                     value={experience.description}
                     onChange={(e) => handleExpChange('description', e.target.value)}
+                    rows={3}
                 ></textarea>
             </div>
             <button
                 className="remove-btn"
                 onClick={() => dispatch({type: 'REMOVE_EXPERIENCE', payload: experience.id})}
             >
-                Удалить
+                &times; Удалить запись
             </button>
         </div>
     );
