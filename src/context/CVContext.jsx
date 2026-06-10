@@ -52,9 +52,10 @@ function CVReducer(state, action) {
         case 'UPDATE_EXPERIENCE': 
             return {
                 ...state,
-                experience: state.experience.map((exp) => exp.id === action.payload.id)
-                ? {...exp, [action.payload.field]: action.payload.value}
-                : exp
+                experience: state.experience.map((exp) => exp.id === action.payload.id
+                    ? {...exp, [action.payload.field]: action.payload.value}
+                    : exp
+                )
             };
         
         case 'REMOVE_EXPERIENCE': 
@@ -68,7 +69,7 @@ function CVReducer(state, action) {
             return {
                 ...state,
                 education: [
-                    ...state.edeucation,
+                    ...state.education,
                     {
                         id: Date.now(), 
                         institution: '', 
@@ -81,9 +82,10 @@ function CVReducer(state, action) {
         case 'UPDATE_EDUCATION': 
             return {
                 ...state,
-                education: state.education.map((edu) => edu.id === action.payload.id)
-                ? {...edu, [action.payload.field]: action.payload.value}
-                : exp
+                education: state.education.map((edu) => edu.id === action.payload.id
+                    ? {...edu, [action.payload.field]: action.payload.value}
+                    : edu
+                )
             };
         
         case 'REMOVE_EDUCATION': 
